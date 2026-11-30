@@ -1,5 +1,6 @@
 
 import Navbar from "../Navbar";
+import Findme from "./Findme";
 import Info from "./Info";
 
 
@@ -42,9 +43,11 @@ const Home = () => {
                     <p className='md:text-lg text-base font-medium'>Lagos, Nigeria</p>
                 </div>
                 <Info />
+                <Findme />
                 <p className="electric-glow text-base md:ext-[18px] font-medium mt-5">P.S. For the best experience, check this out on a desktop!</p>
             </div>
         </div>
+
         <Navbar />
     </div>
   )
