@@ -16,13 +16,14 @@ const Info = () => {
         </p>
 
         <p className="font font-medium text-base md:text-xl">
-          I've always viewed software development as more than just
+          I have always viewed software development as more than just
           writing code. It's about understanding problems, designing
           thoughtful solutions, and building reliable, intuitive
           applications that create real value. This exhibition is
           a reflection of that philosophy and the journey behind
           everything I build.
         </p>
+        
       </div>
     )
   }
