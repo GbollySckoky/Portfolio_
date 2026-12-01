@@ -2,13 +2,13 @@
 const Info = () => {
     return (
       <div className="mt-8 space-y-6">
-        <p className="font-sans font-medium text-base md:text-xl">
+        <p className="font-sans font-medium text-base">
           Hi, I'm Gbolahan Coker, a full-stack software developer based in Lagos, Nigeria.
           {/* Welcome to my portfolio exhibition, a space where I share my
           journey as a Software Developer, problem-solver, and creator. */}
         </p>
 
-        <p className="font-sans font-medium text-base md:text-xl">
+        <p className="font-sans font-medium text-base">
           I enjoy building things, solving real-world problems, and turning ideas into products people can actually use. You can find some of my work on my projects page.
           {/* Here, you'll discover how I approach real-world challenges
           through software engineering, explore projects I've built,
@@ -17,7 +17,7 @@ const Info = () => {
           commitment to building meaningful solutions. */}
         </p>
 
-        <p className="font-sans font-medium text-base md:text-xl">
+        <p className="font-sans font-medium text-base">
           Currently, I'm building Healthmate, a telemedicine platform that connects patients, doctors and healthcare providers. I'm also exploring AI agents and intelligent automation.
           {/* I have always viewed software development as more than just
           writing code. It's about understanding problems, designing
