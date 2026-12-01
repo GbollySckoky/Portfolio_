@@ -20,7 +20,7 @@ const Skills = () => {
               delay: 0.5,
               ease: [0, 0.71, 0.2, 1.01]
             }} key={index}>
-            <p  className='border-2 rounded-full py-2 px-3 text-center font md:text-xl font-medium electric-glow  text-nowrap'>{skill}</p>
+            <p  className='border-2 rounded-full py-2 px-3 text-center font-sans md:text-xl font-medium electric-glow  text-nowrap'>{skill}</p>
             </motion.div>
         ))}
         </div>

@@ -1,28 +1,35 @@
+import { useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import SiteBackground from './components/SiteBackground'
 import Header from './components/Header'
-import { useLocation } from 'react-router-dom'
-import Footer from './components/Footer'
 import HomePage from './pages/homePage/HomePage'
 import AboutPage from './pages/aboutPage/AboutPage'
 import ExperiencePage from './pages/experiencePage/ExperiencePage'
 import ProjectsPage from './pages/projectPage/ProjectsPage'
+import BlogPage from './pages/blogPage/BlogPage'
 
 
 const AppContent = () => {
-  const location = useLocation();
-  const isHomePage = location.pathname === '/';
+  const [light, setLight] = useState(() => localStorage.getItem('portfolio-theme') === 'light')
+
+  const toggleTheme = () => {
+    localStorage.setItem('portfolio-theme', light ? 'dark' : 'light')
+    setLight(!light)
+  }
 
   return (
-    <>
-      {!isHomePage && <Header />}
+    <div className='site-shell relative isolate min-h-screen' data-theme={light ? 'light' : 'dark'}>
+      <SiteBackground />
+      <div aria-hidden='true' className='site-texture pointer-events-none fixed inset-0 -z-10' />
+      <Header light={light} onToggleTheme={toggleTheme} />
       <Routes>
         <Route path='/' element={<HomePage />} />
         <Route path='/about' element={<AboutPage />} />
+        <Route path='/blog' element={<BlogPage />} />
         <Route path='/projects' element={<ProjectsPage />} />
         <Route path='/experience' element={<ExperiencePage />} />
       </Routes>
-      {!isHomePage && <Footer />}
-    </>
+    </div>
   );
 };
 
