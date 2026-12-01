@@ -15,16 +15,22 @@ import hospitalImage2 from '../../assets/Screenshot 2026-02-27 at 03.19.02.png'
 import hospitalImage3 from '../../assets/Screenshot 2026-02-27 at 03.19.15.png'
 import hospitalImage4 from '../../assets/Screenshot 2026-02-27 at 03.19.27.png'
 import hospitalImage5 from '../../assets/Screenshot 2026-02-27 at 03.19.37.png'
-import Navbar from '../Navbar'
 import patientImage from '../../assets/Screenshot 2026-10-24 at 08.19.14.png'
 import mi18 from '../../assets/Screenshot 2026-11-12 at 15.53.03.png'
-import { Link } from 'react-router-dom'
+import { ArrowUpRight, Github } from 'lucide-react'
+import mi86Logo from '../../assets/ICON.svg'
+import shaareLogo from '../../assets/Primary Logo Coloured copy 1.svg'
+import healthmateLogo from '../../assets/Group 19156.svg'
+import playbetLogo from '../../assets/Layer_1.svg'
+import digiconLogo from '../../assets/DIGICON.svg'
+import poshPaceLogo from '../../assets/PoshPace.svg'
 
 // TypeScript interfaces
 type ProjectDescription = string | (string | string[])[]
 
 interface Project {
   img: string
+  logo?: { src: string; darkBackground?: boolean }
   title: string
   description: ProjectDescription
   technologies: string[]
@@ -35,10 +41,10 @@ interface Project {
 
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
-  const [imageLoading, setImageLoading] = useState<{ [key: number]: boolean }>({})
   const projects: Project[] = [
     {
       img: mi18,
+      logo: { src: mi86Logo },
       title: 'MI86',
       description: [
         'MI86 (MadeIn86) is a modern business technology consultancy website designed to help organizations improve operational efficiency through workflow automation, systems integration, business intelligence, and practical AI solutions. The platform showcases the company’s services, expertise, and solutions through a professional, responsive, and engaging digital experience.',
@@ -64,6 +70,7 @@ const Projects = () => {
     },
     {
       img: shaare,
+      logo: { src: shaareLogo },
       title: 'Shaare',
       description: [
         'Shaare is a modern web platform designed to simplify the process of booking and paying for cleaning services online. The platform allows users to discover potential cleaners, book services, and securely pay through a smooth and intuitive interface.',
@@ -76,6 +83,7 @@ const Projects = () => {
     },
     {
       img: patientImage,
+      logo: { src: healthmateLogo },
       title: 'Healthmate - Patient Interface ',
       description: [
         'HealthMate’s Patient Interface is a telemedicine platform designed to make healthcare more accessible, allowing patients to book appointments, consult doctors, and track their health in one place.',
@@ -96,6 +104,7 @@ const Projects = () => {
     }, 
     {
       img: hospitalImage,
+      logo: { src: healthmateLogo },
       title: 'Healthmate - Hospital Interface',
       description: [
         'Healthmate’s Hospital Interface is a centralized administrative platform designed to help healthcare institutions manage doctors, oversee patient appointments, monitor consultations, and coordinate hospital operations from a single dashboard.',
@@ -130,6 +139,7 @@ const Projects = () => {
     },
     {
       img: doctorImage,
+      logo: { src: healthmateLogo },
       title: 'Healthmate - Doctor Interface',
       description: [
         'Healthmate’s Doctor Interface is a dedicated clinical dashboard designed to help healthcare professionals manage patient appointments, conduct consultations, access patient information, and communicate with patients from a centralized platform.',
@@ -164,6 +174,7 @@ const Projects = () => {
     },
     {
       img: playbet,
+      logo: { src: playbetLogo, darkBackground: true },
       title: 'PlayBet',
       description: [
         'PlayBet is a web platform that allows users to register their teams for various competitions, track live progress, and communicate seamlessly with teammates in real time.',
@@ -188,6 +199,7 @@ const Projects = () => {
     },
     {
       img: digicon,
+      logo: { src: digiconLogo, darkBackground: true },
       title: 'Digicon',
       description: [
         'Digicon is an online marketplace for gadgets, designed to provide a seamless shopping experience for users.',
@@ -200,6 +212,7 @@ const Projects = () => {
     },
     {
       img: posh,
+      logo: { src: poshPaceLogo },
       title: 'PoshPace',
       description: [
         'PoshPace is an online marketplace for fashion and apparel, designed to provide a seamless shopping experience.',
@@ -253,7 +266,7 @@ const Projects = () => {
 
   const renderDescription = (description: ProjectDescription) => {
     if (typeof description === 'string') {
-      return <p className='text-gray-300 text-base leading-relaxed'>{description}</p>
+      return <p className='text-sm leading-relaxed text-gray-300 sm:text-base'>{description}</p>
     }
     
     if (Array.isArray(description)) {
@@ -261,13 +274,13 @@ const Projects = () => {
         <div className='space-y-4'>
           {description.map((item, index) => {
             if (typeof item === 'string') {
-              return <p key={index} className='text-gray-300 text-base leading-relaxed'>{item}</p>
+              return <p key={index} className='text-sm leading-relaxed text-gray-300 sm:text-base'>{item}</p>
             }
             if (Array.isArray(item)) {
               return (
                 <ul key={index} className='space-y-2 ml-4'>
                   {item.map((feature, featureIndex) => (
-                    <li key={featureIndex} className='text-gray-400 text-sm flex items-start'>
+                    <li key={featureIndex} className='flex items-start text-sm leading-relaxed text-gray-300 sm:text-base'>
                       <span className='text-blue-400 mr-2 mt-1'>•</span>
                       <span>{feature.replace(/^-\s*/, '')}</span>
                     </li>
@@ -286,57 +299,100 @@ const Projects = () => {
 
   return (
     <>
-    <div className='min-h-screen py-30'>
-      {/* Header */}
-      <div className='w-[90%] mx-auto mb-12'>
-        <h1 className='text-3xl md:text-7xl font-bold text-white mb-4 font'>My Projects</h1>
-        <p className='text-gray-400 text-lg'>A collection of my recent work and contributions</p>
-      </div>
-
-      {/* Projects Grid */}
-      <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-[90%] mx-auto'>
-        {projects.map((project, index) => (
-          <div 
-            key={index} 
-            className='border border-gray-800 rounded-xl overflow-hidden group cursor-pointer relative hover:border-gray-600 transition-all duration-300 hover:shadow-xl hover:shadow-blue-500/10'
-            onClick={() => openModal(project)}
-            role='button'
-            tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && openModal(project)}
-            aria-label={`View details for ${project.title}`}
+    <main className='relative min-h-screen px-5 pt-10 pb-24 sm:px-8 sm:pt-16'>
+      <div className='mx-auto max-w-4xl'>
+        <header className='projects-enter mb-10 sm:mb-14'>
+          <h1 className='text-3xl font-bold tracking-tight sm:text-4xl'>Projects</h1>
+          <p className='mt-3 max-w-xl text-base leading-relaxed text-[var(--site-muted)] sm:text-lg'>
+            A collection of the products, websites, and web apps I have helped build.
+          </p>
+          <a
+            href='https://github.com/GbollySckoky'
+            target='_blank'
+            rel='noopener noreferrer'
+            className='mt-6 inline-flex items-center gap-2 rounded-lg border border-current/20 px-4 py-2 text-sm font-medium text-[var(--site-muted)] transition-colors hover:border-current/40 hover:bg-current/5 hover:text-[var(--site-text)] focus-visible:outline-2 focus-visible:outline-offset-4'
           >
-            {imageLoading[index] && (
-              <div className='absolute inset-0 bg-gray-800 animate-pulse' />
-            )}
-            <img 
-              src={project.img} 
-              alt={project.title} 
-              className='w-full h-[250px] md:h-[300px] object-cover transition-transform duration-300 group-hover:scale-105'
-              onLoad={() => setImageLoading(prev => ({ ...prev, [index]: false }))}
-              onError={() => setImageLoading(prev => ({ ...prev, [index]: false }))}
-            />
-            <Link 
-              className='absolute inset-0 from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-end justify-center pb-8' 
-              to={project.liveLink}
-              target='_blank'>
-              <h3 className='text-black text-xl md:text-2xl font-bold transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300'>
-                {project.title}
-              </h3>
-            </Link>
-            {/* Tech badges on hover */}
-            <div className='absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300'>
-              <span className='bg-blue-600 text-white text-xs px-3 py-1 rounded-full'>
-                {project.technologies[0]}
-              </span>
-            </div>
-          </div>
+            <Github size={17} aria-hidden='true' />
+            GitHub
+          </a>
+        </header>
+
+        {[
+          { title: 'Selected work', projects: projects.slice(0, 6) },
+          { title: 'More projects', projects: projects.slice(6) },
+        ].map((section, sectionIndex) => (
+          <section key={section.title} className='mb-12 last:mb-0 sm:mb-16'>
+            <h2
+              className='projects-enter mb-3 text-xl font-semibold tracking-tight sm:text-2xl'
+              style={{ animationDelay: `${100 + sectionIndex * 140}ms` }}
+            >
+              {section.title}
+            </h2>
+            <ul className='grid grid-cols-1 gap-2 md:grid-cols-2 md:gap-3'>
+              {section.projects.map((project, index) => (
+                <li
+                  key={project.title}
+                  className='projects-enter group relative rounded-xl border border-transparent transition-colors hover:border-current/10 hover:bg-current/5 focus-within:border-current/10 focus-within:bg-current/5'
+                  style={{ animationDelay: `${160 + sectionIndex * 140 + index * 55}ms` }}
+                >
+                  <button
+                    type='button'
+                    onClick={() => openModal(project)}
+                    className='flex h-full w-full cursor-pointer items-start gap-3 rounded-xl px-3 py-4 pr-12 text-left focus-visible:outline-2 focus-visible:outline-offset-2 sm:gap-4 sm:px-4 sm:pr-12'
+                  >
+                    <span
+                      aria-hidden='true'
+                      className='grid h-11 w-16 shrink-0 place-items-center overflow-hidden rounded-md border border-current/10 p-1.5 sm:w-20'
+                    >
+                      {project.logo ? (
+                        <span className={`grid size-full place-items-center rounded-sm px-0.5 ${project.logo.darkBackground ? 'bg-zinc-900' : 'bg-white'}`}>
+                          <img
+                            src={project.logo.src}
+                            alt=''
+                            loading='lazy'
+                            className='max-h-7 w-full object-contain'
+                          />
+                        </span>
+                      ) : (
+                        <span className='text-xs font-semibold tracking-wide'>
+                          {project.title.split(' ').slice(0, 3).map((word) => word[0]).join('').toUpperCase()}
+                        </span>
+                      )}
+                    </span>
+                    <span className='min-w-0'>
+                      <span className='block text-base leading-snug font-semibold sm:text-lg'>{project.title}</span>
+                      <span className='mt-1.5 line-clamp-3 text-sm leading-relaxed text-[var(--site-muted)] sm:text-[15px]'>
+                        {typeof project.description === 'string' ? project.description : project.description[0]}
+                      </span>
+                      <span className='mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs leading-normal text-[var(--site-muted)] sm:text-[13px]'>
+                        {project.technologies.map((technology) => (
+                          <span key={technology}>{technology}</span>
+                        ))}
+                      </span>
+                    </span>
+                  </button>
+                  <a
+                    href={project.liveLink}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label={`Open ${project.title.trim()} live site in a new tab`}
+                    className='absolute top-3 right-2 rounded-md p-2 text-[var(--site-muted)] transition-colors hover:bg-current/10 hover:text-[var(--site-text)] focus-visible:outline-2 focus-visible:outline-offset-2'
+                  >
+                    <ArrowUpRight size={17} aria-hidden='true' />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
       </div>
+
+    </main>
 
       {/* Modal */}
       {selectedProject && (
         <div 
-          className='fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4 animate-fade-in'
+          className='fixed inset-0 bg-black/90 flex items-center justify-center z-[60] p-4 animate-fade-in'
           onClick={closeModal}
           role='dialog'
           aria-modal='true'
@@ -366,8 +422,8 @@ const Projects = () => {
             </div>
 
             {/* Project Details */}
-            <div className='p-6 md:p-8'>
-              <h2 id='modal-title' className='text-3xl md:text-4xl font-bold text-white mb-6'>
+            <div className='p-5 sm:p-8'>
+              <h2 id='modal-title' className='mb-5 text-2xl leading-tight font-bold tracking-tight text-white sm:text-3xl'>
                 {selectedProject.title}
               </h2>
              <div className="flex gap-4 overflow-x-auto w-full mb-8">
@@ -386,7 +442,7 @@ const Projects = () => {
 
               {/* Technologies */}
               <div className='mb-8'>
-                <h3 className='text-xl font-semibold text-white mb-4 flex items-center'>
+                <h3 className='mb-3 flex items-center text-lg font-semibold text-white'>
                   <span className='w-1 h-6 bg-blue-500 mr-3 rounded-full'></span>
                   Technologies Used
                 </h3>
@@ -403,7 +459,7 @@ const Projects = () => {
               </div>
 
               {/* Links */}
-              <div className='flex flex-col sm:flex-row gap-4 mb-[100px]'>
+              <div className='flex flex-col gap-3 text-sm sm:flex-row sm:text-base'>
                 <a 
                   href={selectedProject.liveLink}
                   target='_blank'
@@ -429,6 +485,17 @@ const Projects = () => {
       )}
 
       <style>{`
+        @media (prefers-reduced-motion: no-preference) {
+          .projects-enter {
+            animation: slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+          }
+          .animate-fade-in {
+            animation: fade-in 0.2s ease-out;
+          }
+          .animate-slide-up {
+            animation: slide-up 0.3s ease-out;
+          }
+        }
         @keyframes fade-in {
           from { opacity: 0; }
           to { opacity: 1; }
@@ -443,15 +510,7 @@ const Projects = () => {
             transform: translateY(0);
           }
         }
-        .animate-fade-in {
-          animation: fade-in 0.2s ease-out;
-        }
-        .animate-slide-up {
-          animation: slide-up 0.3s ease-out;
-        }
       `}</style>
-    </div>
-    <Navbar />
     </>
   )
 }
