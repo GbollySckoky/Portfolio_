@@ -30,12 +30,12 @@ const experiences = [
 
 const ExperienceTimeline = () => {
   return (
-    <div className="min-h-screen bg-black text-white mt-20">
+    <div className="min-h-screen mt-20">
       {/* Timeline */}
       <div className="max-w-7xl mx-auto px-6">
         <div className="relative">
           {/* Timeline Line - Hidden on mobile */}
-          <div className="hidden lg:block absolute left-[100px] top-0 bottom-0 w-0.5 bg-gray-800"></div>
+          <div className="hidden lg:block absolute left-[100px] top-0 bottom-0 w-0.5 bg-current/20"></div>
           
           {experiences.map((exp, index) => (
             <div key={index} className="mb-16 flex flex-col lg:flex-row gap-4 lg:gap-8">
@@ -66,8 +66,8 @@ const ExperienceTimeline = () => {
                 {/* Description */}
                 <div className="flex-1 lg:pl-10">
                   <h2 className="text-3xl font-bold mb-2">{exp.company}</h2>
-                  <h3 className="text-xl mb-6 text-gray-400">{exp.role}</h3>
-                  <div className="space-y-4 text-gray-300 leading-relaxed">
+                  <h3 className="text-xl mb-6 text-[var(--site-muted)]">{exp.role}</h3>
+                  <div className="space-y-4 text-[var(--site-muted)] leading-relaxed">
                     {exp.description.map((para, i) => (
                       <p key={i}>{para}</p>
                     ))}

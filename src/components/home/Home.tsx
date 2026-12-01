@@ -1,23 +1,18 @@
 
-import Navbar from "../Navbar";
 import Findme from "./Findme";
 import Info from "./Info";
 
 
 const Home = () => {
   return (
-    <div className='bg min-h-screen w-full relative'>
-        {/* overlay */}
-        <div className="absolute inset-0 bg-black/60"></div>
-        
+    <div className='min-h-screen w-full relative'>
         {/* Content */}
         <div className="relative z-10 flex items-center justify-center md:pt-30 pt-20 pb-40 lg:pb-30">
             <div className="md:w-[60%] w-[90%] max-auto">
-                <h1 className='text-5xl md:text-7xl font-bold leading-tight'>
-                    COKER-GBOLAHAN 
+                <h1 className='text-3xl font-bold leading-tight'>
+                    COKER GBOLAHAN 
                 </h1>
-                <h1 className='text-5xl md:text-7xl font-bold leading-tight'>OPEYEMI</h1>
-                <p className="software-engineer-badge-animated text-base md:text-2xl font-medium mt-6 text-nowrap">
+                {/* <p className="software-engineer-badge-animated text-base md:text-2xl font-medium mt-6 text-nowrap">
                     Software Developer
                 </p>
                 <div className="flex items-center gap-2 mt-6">
@@ -41,14 +36,13 @@ const Home = () => {
                         />
                     </svg>
                     <p className='md:text-lg text-base font-medium'>Lagos, Nigeria</p>
-                </div>
+                </div> */}
                 <Info />
                 <Findme />
                 <p className="electric-glow text-base md:ext-[18px] font-medium mt-5">P.S. For the best experience, check this out on a desktop!</p>
             </div>
         </div>
 
-        <Navbar />
     </div>
   )
 }

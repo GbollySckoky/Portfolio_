@@ -1,4 +1,3 @@
-import Navbar from "../Navbar"
 import Img from "./Img"
 import Interest from "./Interest"
 import Skills from "./Skills"
@@ -12,7 +11,7 @@ const About = () => {
             MEET GBOLAHAN 
         </h1>
         <div className="space-y-4 mt-5">
-          <p className="md:text-[18px] font-medium font">
+          <p className="md:text-[18px] font-medium font-sans">
             Hi, I'm Gbolahan, a Software Developer passionate about
             turning ideas into functional, scalable, and user-friendly
             digital products. I enjoy solving real-world problems
@@ -20,7 +19,7 @@ const About = () => {
             building the systems that power them.
           </p>
 
-          <p className="md:text-[18px] font-medium font">
+          <p className="md:text-[18px] font-medium font-sans">
             I specialize in building modern web and mobile applications
             using React, Next.js, TypeScript, React Native, Node.js,
             and NestJS. My experience spans frontend development,
@@ -28,7 +27,7 @@ const About = () => {
             end-to-end application workflows.
           </p>
 
-          <p className="md:text-[18px] font-medium font">
+          <p className="md:text-[18px] font-medium font-sans">
             Beyond writing code, I care about performance, clean
             architecture, maintainability, and creating products
             that deliver real value. At Shaare, my contributions
@@ -36,7 +35,7 @@ const About = () => {
             increase in sales and 30% growth in active users.
           </p>
 
-          <p className="md:text-[18px] font-medium font">
+          <p className="md:text-[18px] font-medium font-sans">
             When I'm not coding, I enjoy playing games, watching
             movies, and listening to music.
           </p>
@@ -45,7 +44,6 @@ const About = () => {
         <Skills />
         <Interest />
       </div>
-        <Navbar />
     </div>
   )
 }
