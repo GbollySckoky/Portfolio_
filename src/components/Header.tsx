@@ -38,7 +38,7 @@ const Header = ({ light, onToggleTheme }: HeaderProps) => (
         </NavLink>
       ))}
       <a
-        href='https://docs.google.com/document/d/1PlOy-6PjIOZTrZEg9isLnd2soZDSZ9hUc7LJjrOTSIs/edit?usp=sharing'
+        href='https://docs.google.com/document/d/1PlOy-6PjIOZTrZEg9isLnd2soZDSZ9hUc7LJjrOTSIs/export?format=pdf'
         target='_blank'
         rel='noopener noreferrer'
         className='rounded-sm py-1 opacity-70 transition-opacity hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4'

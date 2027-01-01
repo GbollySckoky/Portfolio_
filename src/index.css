@@ -16,7 +16,7 @@ body{
 }
 
 .bg{
-  background-image: url('../src/assets/kalen-emsley-Bkci_8qcdvQ-unsplash.jpg');
+  background-image: url('../src/assets/optimized/mountains.jpg');
   background-position: center;
   background-size: cover;
 }
@@ -238,7 +238,8 @@ body{
   --site-text: #f4f4f5;
   --site-muted: #a1a1aa;
   --site-dot: rgb(255 255 255 / 7%);
-  background-color: #0d0d0f;
+  --site-bg: #0d0d0f;
+  background-color: var(--site-bg);
   color: var(--site-text);
   color-scheme: dark;
 }
@@ -247,7 +248,8 @@ body{
   --site-text: #18181b;
   --site-muted: #52525b;
   --site-dot: rgb(0 0 0 / 9%);
-  background-color: #f7f7f8;
+  --site-bg: #f7f7f8;
+  background-color: var(--site-bg);
   color-scheme: light;
 }
 

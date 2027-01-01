@@ -1,49 +1,45 @@
-
-import Findme from "./Findme";
-import Info from "./Info";
-
+import { Link } from 'react-router-dom'
+import FeaturedWork from './FeaturedWork'
+import Findme from './Findme'
+import Info from './Info'
 
 const Home = () => {
+  const email = 'gbolahandevmail@gmail.com'
   return (
-    <div className='min-h-screen w-full relative'>
-        {/* Content */}
-        <div className="relative z-10 flex items-center justify-center md:pt-30 pt-20 pb-40 lg:pb-30">
-            <div className="md:w-[60%] w-[90%] max-auto">
-                <h1 className='text-3xl font-bold leading-tight'>
-                    COKER GBOLAHAN 
-                </h1>
-                {/* <p className="software-engineer-badge-animated text-base md:text-2xl font-medium mt-6 text-nowrap">
-                    Software Developer
-                </p>
-                <div className="flex items-center gap-2 mt-6">
-                    <svg 
-                        xmlns="http://www.w3.org/2000/svg" 
-                        viewBox="0 0 24 24" 
-                        width="18" 
-                        height="18" 
-                        fill="none"
-                        // className="flex-shrink-0"
-                    >
-                        <path 
-                            d="M13.6177 21.367C13.1841 21.773 12.6044 22 12.0011 22C11.3978 22 10.8182 21.773 10.3845 21.367C6.41302 17.626 1.09076 13.4469 3.68627 7.37966C5.08963 4.09916 8.45834 2 12.0011 2C15.5439 2 18.9126 4.09916 20.316 7.37966C22.9082 13.4393 17.599 17.6389 13.6177 21.367Z" 
-                            stroke="currentColor" 
-                            strokeWidth="1.5" 
-                        />
-                        <path 
-                            d="M15.5 11C15.5 12.933 13.933 14.5 12 14.5C10.067 14.5 8.5 12.933 8.5 11C8.5 9.067 10.067 7.5 12 7.5C13.933 7.5 15.5 9.067 15.5 11Z" 
-                            stroke="currentColor" 
-                            strokeWidth="1.5" 
-                        />
-                    </svg>
-                    <p className='md:text-lg text-base font-medium'>Lagos, Nigeria</p>
-                </div> */}
-                <Info />
-                <Findme />
-                <p className="electric-glow text-base md:ext-[18px] font-medium mt-5">P.S. For the best experience, check this out on a desktop!</p>
-            </div>
-        </div>
-
+    <main className='space-y-12 pt-12 pb-24 sm:space-y-14 sm:pt-20'>
+    <section className='mx-auto w-full max-w-4xl px-5 sm:px-8'>
+      <h1 className='text-3xl leading-tight font-bold sm:text-4xl'>COKER GBOLAHAN</h1>
+      <Info />
+      <div className='mt-8 flex flex-wrap gap-3 text-sm font-medium'>
+        <Link
+          to='/projects'
+          className='rounded-lg bg-[var(--site-text)] px-5 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-4'
+        >
+          <span className='text-[var(--site-bg)]'>View projects</span>
+        </Link>
+        <a
+          href='#contact'
+          className='rounded-lg border border-current/25 px-5 py-2.5 hover:bg-current/5 focus-visible:outline-2 focus-visible:outline-offset-4'
+        >
+          Contact me
+        </a>
+      </div>
+    </section>
+    <FeaturedWork />
+    <div id='contact' className='mx-auto mb-6 w-full max-w-4xl scroll-mt-8 px-5 sm:px-8'>
+      <h2 id='contact-title' className='text-2xl font-semibold tracking-tight'>Get in touch</h2>
+      <p className='mt-3 leading-relaxed text-[var(--site-muted)]'>
+        Have a role or a project in mind? Send a message here or email{' '}
+        <a href={`mailto:${email}`} className='break-words text-[var(--site-text)] underline underline-offset-4'>
+          {email}
+        </a>
+        .
+      </p>
     </div>
+    <div className='mx-auto w-full max-w-4xl px-5 sm:px-8'>
+      <Findme />
+    </div>
+  </main>
   )
 }
 
