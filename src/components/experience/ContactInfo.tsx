@@ -1,98 +1,77 @@
-import { useState, type FormEvent } from "react"
-import PostContact from "../../hooks/useGetAllContact"
+import { useState, type FormEvent } from 'react'
 
-const initialState = {
-    name: '',
-    email: '',
-    phoneNumber: '',
-    description: ''
-}
+const email = 'gbolahandevmail@gmail.com'
+
+const fieldClass =
+  'mt-2 w-full rounded-lg border border-current/25 bg-transparent px-3 py-2.5 text-base focus-visible:outline-2 focus-visible:outline-offset-2'
+
+type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 const ContactInfo = () => {
-    const {createContact} = PostContact()
-    const [inputValue, setInputValue] = useState(initialState)
+  const [status, setStatus] = useState<Status>('idle')
 
-   const handleChange = (e: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLTextAreaElement>) => {
-        const {name, value} = e.target;
-        setInputValue((prev) => ({
-            ...prev,
-            [name]: value
-        }))
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = e.currentTarget
+    const body = new URLSearchParams({ 'form-name': 'contact' })
+    new FormData(form).forEach((value, key) => body.append(key, String(value)))
 
-   }
-    
-    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault()
-        const data  = {
-            name: inputValue.name,
-            email: inputValue.email,
-            phoneNumber: inputValue.phoneNumber,
-            description: inputValue.description 
-        }
-        await createContact(data)
+    setStatus('sending')
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString(),
+      })
+      if (!response.ok) throw new Error(`Form returned ${response.status}`)
+      form.reset()
+      setStatus('sent')
+    } catch {
+      setStatus('error')
     }
+  }
 
   return (
-      <div className="max-w-7xl mx-auto px-6">
-        <h1 className='text-2xl md:text-3xl font-bold leading-tight mb-6 text-center'>Contact Information</h1>
-        <form action="" onSubmit={handleSubmit}>
-            <div className='flex flex-col gap-4'>
-                <div className='flex flex-col mb-2'>
-                    <label htmlFor="name" className='text-sm font-medium'>Name</label>
-                    <input 
-                        type="text" 
-                        id='name' 
-                        name='name' 
-                        placeholder='Name' 
-                        className='mt-2 border p-2 rounded-lg focus:outline-none focus:ring-0'
-                        value={inputValue.name}
-                        onChange={handleChange}
-                     />
-                </div>
-                <div className='flex flex-col mb-2'>
-                    <label htmlFor="email" className='text-sm font-medium'>Email</label>
-                    <input 
-                        type="email" 
-                        id='email' 
-                        name='email' 
-                        placeholder='Email' 
-                        className='mt-2 border p-2 rounded-lg focus:outline-none '
-                        value={inputValue.email}
-                        onChange={handleChange}
-                     />
-                </div>
-                 <div className='flex flex-col mb-2'>
-                    <label htmlFor="phone" className='text-sm font-medium'>Phone Number</label>
-                    <input 
-                        type="number" 
-                        id='phone' 
-                        name='phone' 
-                        placeholder='Phone Number' 
-                        className='mt-2 border p-2 rounded-lg focus:outline-none focus:ring-0'
-                        value={inputValue.phoneNumber}
-                        onChange={handleChange}
-                     />
-                </div>
-                 <div className='flex flex-col mb-2'>
-                    <label htmlFor="description" className='text-sm font-medium'>Description</label>
-                    <textarea 
-                        name="description" 
-                        id="description" 
-                        placeholder='Description' 
-                        className='mt-2 border p-2 rounded-lg focus:outline-none focus:ring-0'
-                        value={inputValue.description}
-                        onChange={handleChange}
-                    />
-                </div>
-            </div>
-            <button 
-                type="submit" 
-                className='mt-4 bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer'
-            >
-                Submit
-            </button>
-        </form>    
-    </div>
+    <section id='contact' aria-labelledby='contact-title' className='mx-auto w-full max-w-4xl scroll-mt-8 px-5 sm:px-8'>
+      <h2 id='contact-title' className='text-2xl font-semibold tracking-tight'>Get in touch</h2>
+      <p className='mt-3 leading-relaxed text-[var(--site-muted)]'>
+        Have a role or a project in mind? Send a message here or email{' '}
+        <a href={`mailto:${email}`} className='break-words text-[var(--site-text)] underline underline-offset-4'>
+          {email}
+        </a>
+        .
+      </p>
+
+      <form onSubmit={handleSubmit} className='mt-6 grid gap-5 sm:grid-cols-2'>
+        <div>
+          <label htmlFor='name' className='text-sm font-medium'>Name</label>
+          <input type='text' id='name' name='name' autoComplete='name' required className={fieldClass} />
+        </div>
+        <div>
+          <label htmlFor='email' className='text-sm font-medium'>Email</label>
+          <input type='email' id='email' name='email' autoComplete='email' required className={fieldClass} />
+        </div>
+        <div className='sm:col-span-2'>
+          <label htmlFor='message' className='text-sm font-medium'>Message</label>
+          <textarea id='message' name='message' rows={5} required className={fieldClass} />
+        </div>
+        {/* Honeypot: hidden from people, filled in by bots */}
+        <input type='text' name='website' tabIndex={-1} autoComplete='off' aria-hidden='true' className='hidden' />
+        <div className='flex flex-wrap items-center gap-4 sm:col-span-2'>
+          <button
+            type='submit'
+            disabled={status === 'sending'}
+            className='cursor-pointer rounded-lg bg-[var(--site-text)] px-5 py-2.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 disabled:cursor-wait disabled:opacity-60'
+          >
+            <span className='text-[var(--site-bg)]'>{status === 'sending' ? 'Sending…' : 'Send message'}</span>
+          </button>
+          <p role='status' className='text-sm'>
+            {status === 'sent' && 'Thanks! Your message has been sent.'}
+            {status === 'error' && 'Your message could not be sent. Please email me instead.'}
+          </p>
+        </div>
+      </form>
+    </section>
   )
 }
 
