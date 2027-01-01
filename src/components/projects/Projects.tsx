@@ -1,22 +1,21 @@
 import { useState, useEffect } from 'react'
-import playbet from '../../assets/Screenshot 2025-11-02 at 10.12.17.png'
-import shaare from '../../assets/Screenshot 2025-11-02 at 11.12.02.png'
-import flexa from '../../assets/Screenshot 2025-11-02 at 11.16.20.png'
-import posh from '../../assets/Screenshot 2025-11-02 at 10.59.24.png'
-import netflix from '../../assets/Screenshot 2025-11-02 at 10.48.52.png'
-import digicon from '../../assets/Screenshot 2025-03-01 at 20.42.54 (1).png'
-import tmr from '../../assets/Screenshot 2025-11-02 at 14.42.17.png'
-import doctorImage from '../../assets/Screenshot 2026-02-26 at 21.02.23.png'
-import hospitalImage from '../../assets/Screenshot 2026-02-27 at 00.23.31.png'
-import doctorImage2 from '../../assets/Screenshot 2026-02-27 at 03.01.52.png'
-import doctorImage3 from '../../assets/Screenshot 2026-02-27 at 03.02.00.png'
-import doctorImage4 from '../../assets/Screenshot 2026-02-27 at 03.03.11.png'
-import hospitalImage2 from '../../assets/Screenshot 2026-02-27 at 03.19.02.png'
-import hospitalImage3 from '../../assets/Screenshot 2026-02-27 at 03.19.15.png'
-import hospitalImage4 from '../../assets/Screenshot 2026-02-27 at 03.19.27.png'
-import hospitalImage5 from '../../assets/Screenshot 2026-02-27 at 03.19.37.png'
-import patientImage from '../../assets/Screenshot 2026-10-24 at 08.19.14.png'
-import mi18 from '../../assets/Screenshot 2026-11-12 at 15.53.03.png'
+import playbet from '../../assets/optimized/playbet.jpg'
+import shaare from '../../assets/optimized/shaare-booking.jpg'
+import flexa from '../../assets/optimized/flexa.jpg'
+import posh from '../../assets/optimized/poshpace.jpg'
+import digicon from '../../assets/optimized/digicon.jpg'
+import tmr from '../../assets/optimized/tmr.jpg'
+import doctorImage from '../../assets/optimized/healthmate-doctor-1.jpg'
+import hospitalImage from '../../assets/optimized/healthmate-hospital-1.jpg'
+import doctorImage2 from '../../assets/optimized/healthmate-doctor-2.jpg'
+import doctorImage3 from '../../assets/optimized/healthmate-doctor-3.jpg'
+import doctorImage4 from '../../assets/optimized/healthmate-doctor-4.jpg'
+import hospitalImage2 from '../../assets/optimized/healthmate-hospital-2.jpg'
+import hospitalImage3 from '../../assets/optimized/healthmate-hospital-3.jpg'
+import hospitalImage4 from '../../assets/optimized/healthmate-hospital-4.jpg'
+import hospitalImage5 from '../../assets/optimized/healthmate-hospital-5.jpg'
+import patientImage from '../../assets/optimized/healthmate-patient.jpg'
+import mi18 from '../../assets/optimized/mi86.jpg'
 import { ArrowUpRight, Github } from 'lucide-react'
 import mi86Logo from '../../assets/ICON.svg'
 import shaareLogo from '../../assets/Primary Logo Coloured copy 1.svg'
@@ -24,6 +23,9 @@ import healthmateLogo from '../../assets/Group 19156.svg'
 import playbetLogo from '../../assets/Layer_1.svg'
 import digiconLogo from '../../assets/DIGICON.svg'
 import poshPaceLogo from '../../assets/PoshPace.svg'
+import shaareLandingPage from '../../assets/optimized/shaare-landing.jpg'
+import shaareUserAccountPage from '../../assets/optimized/shaare-account.jpg'
+
 
 // TypeScript interfaces
 type ProjectDescription = string | (string | string[])[]
@@ -69,16 +71,59 @@ const Projects = () => {
       images: [mi18]
     },
     {
+      img: shaareLandingPage,
+      logo: { src: shaareLogo },
+      title: 'Shaare Website Landing Page',
+      description: [
+        'Shaare’s website is the public face of a cleaning service brand built around one promise: “Get the sparkle without the sweat.” It introduces the company to new visitors and guides them from learning about the service to booking a cleaning.',
+        'As a Frontend Developer, I worked with UI/UX designers to turn the brand’s visual identity into a responsive marketing site, with a full-screen hero, simple navigation, and a booking button that is easy to find.',
+        [
+          'Full-screen hero with a clear brand message',
+          'Navigation to the About Us, Pricing, and Blog pages',
+          'Prominent “Book Now” call to action',
+          'Responsive layout across screen sizes'
+        ]
+      ],
+      technologies: ['Svelte', 'TypeScript', 'Tailwind CSS'],
+      liveLink: 'https://www.getshaare.com/',
+      images: [shaareLandingPage]
+    },
+    {
+      img: shaareUserAccountPage,
+      logo: { src: shaareLogo },
+      title: 'Shaare User Account Page',
+      description: [
+        'Shaare’s user account area gives customers a personal space on the cleaning service platform, starting with a simple, branded flow for signing in, creating an account, or recovering a password.',
+        'As a Frontend Developer, I built the account interface from the UI/UX designs and worked with backend developers to connect it to the platform’s authentication.',
+        [
+          'Email and password login',
+          'Account creation for new customers',
+          'Forgotten password recovery',
+          'Show and hide password control',
+          'Clean, responsive forms in Shaare’s brand style'
+        ]
+      ],
+      technologies: ['Next.js', 'TypeScript', 'Context-API', 'Tailwind CSS'],
+      liveLink: 'https://book.getshaare.com/user/auth/login',
+      images: [shaareUserAccountPage]
+    },
+    {
       img: shaare,
       logo: { src: shaareLogo },
-      title: 'Shaare',
+      title: 'Shaare Booking Page',
       description: [
-        'Shaare is a modern web platform designed to simplify the process of booking and paying for cleaning services online. The platform allows users to discover potential cleaners, book services, and securely pay through a smooth and intuitive interface.',
-        'As a Frontend Developer, I collaborated closely with backend developers and UI/UX designers to bring the product vision to life. My contributions included implementing Paystack payment integration and Google Autocomplete to enhance the booking experience.',
-        ['Secure online payment using Paystack', 'Google Autocomplete for location input', 'Dynamic booking flow with real-time updates', 'Clean, responsive, and user-friendly interface']
+        'Shaare’s booking page lets customers book and pay for a cleaning online, either for themselves or as a gift for a loved one.',
+        'As a Frontend Developer, I worked with backend developers and UI/UX designers to build the booking flow, integrating Google Autocomplete for quicker address entry and Paystack for secure payment.',
+        [
+          'Separate paths for personal and gift bookings',
+          'Google Autocomplete for location input',
+          'Secure online payment using Paystack',
+          'Dynamic booking flow with real-time updates',
+          'Responsive, user-friendly interface'
+        ]
       ],
       technologies: ['Next.js', 'TypeScript', 'Context-API', 'Paystack API', 'Google Maps API', 'Tailwind CSS'],
-      liveLink: 'https://book.getshaare.com/',
+      liveLink: 'https://book.getshaare.com/booking',
       images: [shaare]
     },
     {
@@ -231,14 +276,6 @@ const Projects = () => {
       liveLink: 'https://finance--psi.vercel.app/',
       images: [flexa]
     },
-    {
-      img: netflix,
-      title: 'Netflix Clone',
-      description: 'A Netflix UI clone with movie browsing and video playback capabilities, featuring the TMDB API integration.',
-      technologies: ['React', 'TMDB API', 'JavaScript', 'Firebase'],
-      liveLink: 'https://movie-box-seven-psi.vercel.app/',
-      images: [netflix]
-    },
   ]
 
   // Close modal on Escape key
@@ -318,8 +355,8 @@ const Projects = () => {
         </header>
 
         {[
-          { title: 'Selected work', projects: projects.slice(0, 6) },
-          { title: 'More projects', projects: projects.slice(6) },
+          { title: 'Selected work', projects: projects.slice(0, 7) },
+          { title: 'More projects', projects: projects.slice(7) },
         ].map((section, sectionIndex) => (
           <section key={section.title} className='mb-12 last:mb-0 sm:mb-16'>
             <h2

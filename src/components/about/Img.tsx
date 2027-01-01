@@ -1,5 +1,5 @@
-import about from '../../assets/IMG_251.jpg'
-import okay from '../../assets/IMG_2937.jpg'
+import about from '../../assets/optimized/workspace.jpg'
+import okay from '../../assets/optimized/profile.jpg'
 const Img = () => {
   const images = [ about,okay] 
   return (

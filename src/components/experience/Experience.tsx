@@ -1,4 +1,4 @@
-import experience from '../../assets/james-harrison-vpOeXr5wmR4-unsplash.jpg'
+import experience from '../../assets/optimized/experience-hero.jpg'
 import ContactInfo from './ContactInfo'
 import ExperienceTimeline from './ExperienceTimeLine'
 
@@ -10,7 +10,7 @@ const Experience = () => {
         <img 
           src={experience}
           alt='Experience'
-          className='w-full h-[500px] object-cover rounnded-lg'
+          className='w-full h-[500px] object-cover rounded-lg'
         />
         <div className='absolute inset-0 bg-black/60'>
           <div className='w-[80%] mx-auto h-full flex flex-col items-center justify-center text-center text-white space-y-4'>

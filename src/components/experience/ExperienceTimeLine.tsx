@@ -7,12 +7,13 @@ const experiences = [
     company: "Shaaré",
     role: "Frontend Developer",
     logo: shaare,
+    logoBackground: 'bg-zinc-900',
     tags: ["Tech & Innovation", "Service Provider"],
     description: [
-      "Shaaré is on a mission to make it easier for everyone to live life on their terms by providing access to simple, affordable, and efficient service delivery. ",
-      "We do this by connecting experienced, skilled, and vetted service providers to noble work opportunities near them while eliminating the stress of seeking, vetting, booking, and managing service providers for the consumer.",
-      "With a focus on home cleaning, we are committed to refining the experience of service delivery by providing outstanding, stress-free and affordable service to our consumers through our Sparklers daily.",
-      "Our thoroughly vetted and experienced, skilled cleaners are called ✨SPARKLERS✨"
+      "Build and maintain Shaaré’s responsive web applications with React, Next.js, TypeScript, and Tailwind CSS, from the booking flow to customer accounts.",
+      "Integrated Paystack payment initialization and verification, connecting the booking flow to backend APIs so customers can pay online.",
+      "Engineered multi-step booking forms with the React Context API, so customers keep their answers as they move between steps.",
+      "Added Google Places Autocomplete to make address entry faster and more accurate."
     ]
   },
   {
@@ -20,17 +21,19 @@ const experiences = [
     company: "Intrapair Technologies Limited",
     role: "Frontend Developer",
     logo: intrapair,
+    logoBackground: 'bg-white',
     tags: ["Software Development", "Tech & Innovation", "Healthcare IT"],
     description: [
-      "Product Engineers and Open Source Enthusiasts",
-      "We are a remarkable team of ardent creators, imaginative designers, experienced developers, and dedicated project managers who put in collective efforts and innovative ideas to deliver reliable and delightful products"
+      "Developed responsive application features with React and TypeScript, working with designers and backend engineers to turn product requirements into working interfaces.",
+      "Built reusable components that reduced duplicated work and kept the interface consistent across features.",
+      "Used code splitting and lazy loading to cut unnecessary JavaScript on first load and make the application more responsive."
     ]
   }
 ];
 
 const ExperienceTimeline = () => {
   return (
-    <div className="min-h-screen mt-20">
+    <div className="mt-20">
       {/* Timeline */}
       <div className="max-w-7xl mx-auto px-6">
         <div className="relative">
@@ -51,7 +54,7 @@ const ExperienceTimeline = () => {
                 {/* Logo */}
                 <div className="border rounded-lg h-fit w-full lg:w-[400px] p-5">
                   <div className="flex items-center justify-center">
-                    <img src={exp.logo} alt="Image" className='w-fit' />
+                    <img src={exp.logo} alt={`${exp.company} logo`} className={`w-fit rounded-md p-3 ${exp.logoBackground}`} />
                   </div>
                   {/* Tags */}
                   <div className="mt-6 grid grid-cols-2 gap-2">
@@ -67,11 +70,11 @@ const ExperienceTimeline = () => {
                 <div className="flex-1 lg:pl-10">
                   <h2 className="text-3xl font-bold mb-2">{exp.company}</h2>
                   <h3 className="text-xl mb-6 text-[var(--site-muted)]">{exp.role}</h3>
-                  <div className="space-y-4 text-[var(--site-muted)] leading-relaxed">
+                  <ul className="list-disc space-y-3 pl-5 text-[var(--site-muted)] leading-relaxed">
                     {exp.description.map((para, i) => (
-                      <p key={i}>{para}</p>
+                      <li key={i}>{para}</li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               </div>
             </div>

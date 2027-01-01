@@ -3,7 +3,7 @@ import { socialProfiles } from '../socialProfiles'
 const Findme = () => {
 
   return (
-    <div className='pt-7'>
+    <div className='pt-3'>
         <hr />
         <div className='pt-7'>
             <p>Find me on</p>
