@@ -429,7 +429,7 @@ const Projects = () => {
       {/* Modal */}
       {selectedProject && (
         <div 
-          className='fixed inset-0 bg-black/90 flex items-center justify-center z-[60] p-4 animate-fade-in'
+          className='fixed inset-0 bg-black/90 flex items-center justify-center z-60 p-4 animate-fade-in'
           onClick={closeModal}
           role='dialog'
           aria-modal='true'
