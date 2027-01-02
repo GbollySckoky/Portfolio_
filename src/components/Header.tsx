@@ -27,7 +27,7 @@ const Header = ({ light, onToggleTheme }: HeaderProps) => (
       </span>
     </Link>
 
-    <nav aria-label='Primary navigation' className='order-last flex w-full flex-wrap items-center gap-x-5 gap-y-2 text-sm sm:order-none sm:ml-auto sm:w-auto'>
+    <nav aria-label='Primary navigation' className='order-last flex w-full flex-wrap items-center gap-x-5 gap-y-2 text-sm sm:order-0 sm:ml-auto sm:w-auto'>
       {pages.map(({ label, to }) => (
         <NavLink
           key={to}
